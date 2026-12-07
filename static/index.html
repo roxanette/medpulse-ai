@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedPulse AI - Medicine Supply Intelligence</title>
+<meta name="description" content="Predict medicine shortages, cut expiry waste, redistribute stock and plan procurement with AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e69'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M4 17h6l3-8 5 15 3-7h7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>MedPulse AI</b><span>Medicine supply intelligence</span></div>
+  </div>
+  <div class="controls">
+    <label class="sel"><span>Dataset</span><select id="dataset"></select></label>
+    <button class="btn" id="btn-surge" title="Inject a demand surge to watch the AI react">Simulate outbreak</button>
+    <button class="btn ghost" id="btn-reset">Reset</button>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections" id="tabs">
+  <button role="tab" data-tab="overview">Overview</button>
+  <button role="tab" data-tab="forecast">Stockout forecast</button>
+  <button role="tab" data-tab="expiry">Expiry intelligence</button>
+  <button role="tab" data-tab="redistribution">Redistribution</button>
+  <button role="tab" data-tab="procurement">Procurement</button>
+  <button role="tab" data-tab="analyst">AI analyst</button>
+</nav>
+<main id="main" tabindex="-1"><div id="view" aria-live="polite"></div></main>
+<dialog id="dlg-surge">
+  <form method="dialog" id="form-surge">
+    <h3>Simulate an outbreak</h3>
+    <p class="muted">Injects a demand surge into recent consumption. The forecaster should detect it and re-plan within seconds.</p>
+    <label>Medicine<select name="medicine_id" id="s-med"></select></label>
+    <label>Facility<select name="facility_id" id="s-fac"></select></label>
+    <label>Surge multiplier <output id="s-mult-o">2.4x</output><input type="range" name="multiplier" min="1.5" max="4" step="0.1" value="2.4" id="s-mult"></label>
+    <label>Over the last <output id="s-days-o">7 days</output><input type="range" name="days" min="3" max="14" step="1" value="7" id="s-days"></label>
+    <div class="row end"><button class="btn ghost" value="cancel" type="button" id="s-cancel">Cancel</button><button class="btn" value="ok">Run simulation</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
